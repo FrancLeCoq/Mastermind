@@ -78,7 +78,7 @@ body.playing #screenGame.card{
 }
 .menu-btn:active{transform:scale(0.97)}
 .menu-btn .ico{font-size:24px; line-height:1}
-.menu-btn .lock{position:absolute; right:14px; font-size:20px}
+.menu-btn .lock{position:absolute; right:14px; font-size:20px; display:flex; align-items:center}
 #btnComp{padding-right:44px; font-size:21px}
 #btnWallet{padding-right:44px; padding-top:12px; padding-bottom:12px; font-size:18px}
 .wallet-text{display:flex; flex-direction:column; align-items:center; line-height:1.1}
@@ -145,7 +145,7 @@ body.playing #screenGame.card{
   opacity:1;
 }
 .lvl-btn.lockedb .meta-mini{opacity:.85}
-.lvl-btn .lk{font-size:18px}
+.lvl-btn .lk{font-size:18px; display:flex; align-items:center; flex:0 0 auto}
 .lvl-btn .ll{display:flex; align-items:center; gap:8px}
 .lvl-btn .stars{font-size:13px}
 .lvl-btn .meta-mini{font-size:10px; color:var(--muted); margin-left:4px}
@@ -301,13 +301,13 @@ body.mode-free .pad-tools{grid-template-columns:repeat(2,1fr)}
 
     <button class="menu-btn btn-comp-orange" id="btnComp" onclick="openCompetition()">
       <span class="ico">&#127942;</span><span id="lblComp">COMPETITION</span>
-      <span class="lock" id="compLock">&#128274;</span>
+      <span class="lock" id="compLock"></span>
     </button>
 
     <button class="menu-btn btn-comp-orange" id="btnWallet" onclick="goConnectWallet()">
       <span class="ico">&#128091;</span>
       <span class="wallet-text"><span id="lblWallet">CONNECT WALLET</span><span class="wallet-sub" id="walletSub"></span></span>
-      <span class="lock" id="walletLock">&#128274;</span>
+      <span class="lock" id="walletLock"></span>
     </button>
 
     <div class="lang-row">
@@ -408,6 +408,22 @@ const BACKEND     = 'https://mubqtnqulpyehkgubhnh.supabase.co/functions/v1';
 const COMP_LIVES  = 3;
 
 const tg = window.Telegram?.WebApp;
+
+/* ---------- Cadenas en SVG inline ----------
+   L'émoji 🔓 (cadenas ouvert) s'affiche mal selon les plateformes (Telegram/iOS/Android).
+   On dessine donc les cadenas en SVG, comme dans les autres jeux Francis, pour un rendu identique partout. */
+const LOCK_OPEN = '<svg width="20" height="22" viewBox="0 0 30 34" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">'+
+  '<path d="M8 15 V10 a7 7 0 0 1 13.5 -2.6" fill="none" stroke="#bbf7d0" stroke-width="3.2" stroke-linecap="round"/>'+
+  '<rect x="4" y="15" width="22" height="16" rx="3" fill="#bbf7d0"/>'+
+  '<circle cx="15" cy="22" r="2.6" fill="#14532d"/>'+
+  '<rect x="13.7" y="22" width="2.6" height="5.5" rx="1.3" fill="#14532d"/>'+
+  '</svg>';
+const LOCK_CLOSED = '<svg width="20" height="22" viewBox="0 0 30 34" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">'+
+  '<path d="M8.5 15 V10 a6.5 6.5 0 0 1 13 0 V15" fill="none" stroke="#fde68a" stroke-width="3.2" stroke-linecap="round"/>'+
+  '<rect x="4" y="15" width="22" height="16" rx="3" fill="#fde68a"/>'+
+  '<circle cx="15" cy="22" r="2.6" fill="#78350f"/>'+
+  '<rect x="13.7" y="22" width="2.6" height="5.5" rx="1.3" fill="#78350f"/>'+
+  '</svg>';
 
 /* peg colors (8 available) */
 const COLORS = ['#ef4444','#f59e0b','#fde047','#22c55e','#0ea5e9','#8b5cf6','#ec4899','#f97316'];
@@ -620,7 +636,7 @@ function renderWalletStatus(){
   // color follows $FRANC state: green + open ONLY if holder, else orange + closed
   btn.classList.remove('btn-wallet','btn-comp-green','btn-comp-orange');
   if(isHolder){
-    lock.textContent='\uD83D\uDD13';
+    lock.innerHTML=LOCK_OPEN;
     btn.classList.add('btn-comp-green');
     sub.className='wallet-sub ok';
 
@@ -634,19 +650,19 @@ function renderWalletStatus(){
   } else if(walletLinked){
     sub.className='wallet-sub warn';
     sub.textContent=t('wNoFranc');
-    lock.textContent='\uD83D\uDD12';
+    lock.innerHTML=LOCK_CLOSED;
     btn.classList.add('btn-comp-orange');
   } else {
     sub.className='wallet-sub warn';
     sub.textContent=t('wNotConnected');
-    lock.textContent='\uD83D\uDD12';
+    lock.innerHTML=LOCK_CLOSED;
     btn.classList.add('btn-comp-orange');
   }
 }
 function renderCompLock(){
   const btn=document.getElementById('btnComp'); const lock=document.getElementById('compLock');
-  if(isHolder){ btn.classList.remove('btn-comp-orange'); btn.classList.add('btn-comp-green'); lock.textContent='\uD83D\uDD13'; }
-  else { btn.classList.remove('btn-comp-green'); btn.classList.add('btn-comp-orange'); lock.textContent='\uD83D\uDD12'; }
+  if(isHolder){ btn.classList.remove('btn-comp-orange'); btn.classList.add('btn-comp-green'); lock.innerHTML=LOCK_OPEN; }
+  else { btn.classList.remove('btn-comp-green'); btn.classList.add('btn-comp-orange'); lock.innerHTML=LOCK_CLOSED; }
 }
 function goConnectWallet(){
   window.location.href=WALLET_PAGE;
@@ -707,7 +723,7 @@ function renderLevelList(){
     const rules=t('rules').replace('%C',lv.colors).replace('%T',lv.tries);
     btn.innerHTML=`<span class="ll"><span class="stars">${lv.stars}</span> ${t('lvl')[i]}
         <span class="meta-mini">${lv.slots}\u00D7 \u00B7 ${rules.replace(/<\/?b>/g,'')}</span></span>
-      <span class="lk">${unlocked?'\uD83D\uDD13':'\uD83D\uDD12'}</span>`;
+      <span class="lk">${unlocked?LOCK_OPEN:LOCK_CLOSED}</span>`;
     btn.onclick=()=>{ if(!unlocked){showLockModal('lvl');return;} G=freshGame('free',i); startGame(); };
     list.appendChild(btn);
   });
