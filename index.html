@@ -204,7 +204,7 @@ body.playing #screenGame.card{
 .fb.black{background:#22c55e; box-shadow:0 0 6px rgba(34,197,94,0.7)}
 .fb.white{background:#f97316; box-shadow:0 0 6px rgba(249,115,22,0.7)}
 @keyframes popfb{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
-.fb.black,.fb.white{animation:popfb .3s ease-out}
+.row.just-scored .fb.black,.row.just-scored .fb.white{animation:popfb .3s ease-out}
 
 /* secret reveal row */
 .secret-row{display:flex; gap:7px; justify-content:center; margin:10px 0}
@@ -544,6 +544,7 @@ function freshGame(mode, levelIndex){
     guesses:[],                 // [{pegs:[...], black, white}]
     current:new Array(lv.slots).fill(null),
     selIndex:0,
+    justScored:null,           // index of the row to animate once after a submit
     hintsUsed:0,
     revealed:new Array(lv.slots).fill(false),
     startTime:Date.now(),
@@ -774,21 +775,24 @@ function renderHUD(){
 
 function renderBoard(){
   const rows=document.getElementById('rows'); rows.innerHTML='';
+  // index of the row whose feedback should animate this render (set only on submit), then cleared
+  const animIdx = (typeof G.justScored === 'number') ? G.justScored : -1;
   // past guesses (top = first)
   G.guesses.forEach((g,gi)=>{
-    rows.appendChild(makeRow(g.pegs, gi+1, false, g));
+    rows.appendChild(makeRow(g.pegs, gi+1, false, g, gi===animIdx));
   });
   // active row
   if(G.guesses.length<G.maxTries){
-    rows.appendChild(makeRow(G.current, G.guesses.length+1, true, null));
+    rows.appendChild(makeRow(G.current, G.guesses.length+1, true, null, false));
   }
+  G.justScored = null; // consume: animation plays once, not on subsequent re-renders
   // scroll to active
   setTimeout(()=>{ const w=document.querySelector('.board-wrap'); if(w)w.scrollTop=w.scrollHeight; },30);
 }
 
-function makeRow(pegs, num, active, fb){
+function makeRow(pegs, num, active, fb, animate){
   const row=document.createElement('div');
-  row.className='row'+(active?' active':'');
+  row.className='row'+(active?' active':'')+(animate?' just-scored':'');
   const rn=document.createElement('span'); rn.className='rownum'; rn.textContent=num; row.appendChild(rn);
   const pegsWrap=document.createElement('div'); pegsWrap.className='pegs';
   pegs.forEach((p,i)=>{
@@ -849,6 +853,7 @@ function submitGuess(){
   if(G.current.some(p=>p==null)){ toast(t('fillRow')); return; }
   const fb=scoreGuess(G.current, G.secret);
   G.guesses.push({pegs:G.current.slice(), black:fb.black, white:fb.white});
+  G.justScored = G.guesses.length-1; // animate only this freshly scored row
   G.current=new Array(G.slots).fill(null); G.selIndex=0;
   if(G.mode==='comp')persist();
   renderHUD(); renderBoard();
