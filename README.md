@@ -50,15 +50,15 @@ Français 🇫🇷 / Anglais 🇬🇧 — bascule via les drapeaux, préférence
 
 ---
 
-## 📂 Contenu du dépôt
+## LICENCE
+© 2026 [$FRANC by FRANCIS LE COQ]. Tous droits réservés. Ce jeu et son code source sont une création originale dans le cadre du projet $FRANC. Le code est fourni à titre de consultation. Toute reproduction, redistribution, modification ou réutilisation, totale ou partielle, sans autorisation écrite préalable de l'auteur est interdite. $FRANC / Le Coq Francis et leurs visuels sont des marques du projet.
 
-```
-Mastermind/
-├── index.html        ← le jeu complet (HTML + CSS + JS + images intégrées en base64)
-├── README.md         ← ce fichier
-├── DEPLOIEMENT.md     ← guide pas-à-pas GitHub Pages + Telegram BotFather
-├── LICENSE           ← licence
-└── .nojekyll         ← désactive le traitement Jekyll de GitHub Pages
+
+© 2026 [$FRANC by FRANCIS LE COQ]. All rights reserved.
+This game and its source code are proprietary works created for the $FRANC project.
+The source code is made available for inspection purposes only. No part of this game, its source code, assets, or related materials may be copied, reproduced, distributed, modified, published, or otherwise reused without the prior written consent of the copyright holder.
+$FRANC, Francis Le Coq, and all related names, logos, characters, and visual identities are trademarks and intellectual property of the project.
+
 ```
 
 🐓 *Cocorico !*
