@@ -300,7 +300,7 @@ body.mode-free .pad-tools{grid-template-columns:repeat(2,1fr)}
     </button>
 
     <button class="menu-btn btn-comp-orange" id="btnComp" onclick="openCompetition()">
-      <span class="ico">&#127942;</span><span id="lblComp">COMPETITION</span>
+      <span class="ico">&#127942;</span><span id="lblComp">COMPÉTITION</span>
       <span class="lock" id="compLock"></span>
     </button>
 
@@ -323,7 +323,7 @@ body.mode-free .pad-tools{grid-template-columns:repeat(2,1fr)}
   <!-- ============ COMPETITION SUBMENU ============ -->
   <div class="card hidden" id="screenComp">
     <button class="back-btn" id="backComp1" onclick="show('screenMenu')">Retour</button>
-    <div class="sec-title" id="compTitle">COMPETITION</div>
+    <div class="sec-title" id="compTitle">COMPÉTITION</div>
     <div class="sec-sub" id="compSub"></div>
 
     <button class="menu-btn btn-comp-green" id="btnResume" onclick="resumeCompetition()" style="display:none">
@@ -343,7 +343,7 @@ body.mode-free .pad-tools{grid-template-columns:repeat(2,1fr)}
   <div class="card hidden" id="screenFree">
     <button class="back-btn" id="backFree" onclick="show('screenMenu')">Retour</button>
     <div class="sec-title" id="freeTitle">JEU LIBRE</div>
-    <div class="sec-sub" id="freeSub">Choisis ta difficulte</div>
+    <div class="sec-sub" id="freeSub">Choisis ta difficulté</div>
     <div id="levelList"></div>
   </div>
 
@@ -431,31 +431,31 @@ const COLORS = ['#ef4444','#f59e0b','#fde047','#22c55e','#0ea5e9','#8b5cf6','#ec
 /* ---------- i18n ---------- */
 const I18N = {
   fr:{
-    tagline:'LE COQ FRANCIS', comp:'COMPETITION', free:'JEU LIBRE', wallet:'CONNECT WALLET',
-    compTitle:'COMPETITION', compSub:'Casse le code, gravis les echelons et gagne des $FRANC virtuels !',
+    tagline:'LE COQ FRANCIS', comp:'COMPÉTITION', free:'JEU LIBRE', wallet:'CONNECT WALLET',
+    compTitle:'COMPÉTITION', compSub:'Casse le code, gravis les échelons et gagne des $FRANC virtuels !',
     resume:'REPRENDRE', neww:'NOUVELLE PARTIE', best:'\uD83C\uDFC5 TOP 3 SCORES',
-    freeTitle:'JEU LIBRE', freeSub:'Choisis ta difficulte',
+    freeTitle:'JEU LIBRE', freeSub:'Choisis ta difficulté',
     erase:'Gomme', hint:'Indice', submit:'Valider', menu:'Menu', retour:'Retour',
     lives:'VIES', franc:'$FRANC', time:'TEMPS', tries:'ESSAIS', level:'NIVEAU',
     noScores:'Aucun score pour le moment.\nJoue pour entrer dans le TOP 3 !',
     lvl:['Facile','Normal','Difficile','Expert'],
-    lockedTitle:'RESERVE AUX HOLDERS',
-    lockedComp:'Le mode <b>Competition</b> est reserve aux detenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour debloquer !',
-    lockedLvl:'Ce niveau est reserve aux detenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour le debloquer !',
+    lockedTitle:'RÉSERVÉ AUX HOLDERS',
+    lockedComp:'Le mode <b>Compétition</b> est réservé aux détenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour débloquer !',
+    lockedLvl:'Ce niveau est réservé aux détenteurs de <b>$FRANC</b>.<br>Connecte ton wallet pour le débloquer !',
     btnConnect:'\uD83D\uDC5B Connecter le wallet', btnClose:'Fermer',
-    bravo:'BRAVO !', winText:'Cocorico ! Tu as casse le code !',
-    loseTitle:'PERDU', loseTextU:'Code non trouve ! Francis est triste...',
+    bravo:'BRAVO !', winText:'Cocorico ! Tu as cassé le code !',
+    loseTitle:'PERDU', loseTextU:'Code non trouvé ! Francis est triste...',
     gameOver:'GAME OVER', gameOverText:'Plus de vies ! Mais quel parcours, champion !',
-    nextLvl:'Niveau suivant debloque !', allDone:'Tu as termine tous les niveaux ! Legende !',
+    nextLvl:'Niveau suivant débloqué !', allDone:'Tu as terminé tous les niveaux ! Légende !',
     replay:'Rejouer', nextLevel:'Niveau suivant', backMenu:'Retour au menu', toMenu:'Menu',
-    secretWas:'Le code etait :',
-    hintUsed:'\uD83D\uDCA1 Indice utilise (-200 $FRANC)', noHintNeeded:'Aucune case a reveler',
+    secretWas:'Le code était :',
+    hintUsed:'\uD83D\uDCA1 Indice utilisé (-200 $FRANC)', noHintNeeded:'Aucune case à révéler',
     noFranc:'\u274C Pas assez de $FRANC pour un indice', maxHints:'\u274C Limite de 2 indices atteinte',
     fillRow:'\u26A0\uFE0F Remplis toutes les cases avant de valider',
-    walletFranc:'\u2705 <b>$FRANC detecte !</b>', walletNo:'\u26A0\uFE0F Wallet connecte \u2014 aucun $FRANC',
-    walletNone:'\uD83D\uDC5B Wallet non connecte',
-    wConnected:'\u2705 Connecte', wNoFranc:'\u26A0\uFE0F Connecte \u2014 aucun $FRANC', wNotConnected:'Non connecte',
-    newScore:'\uD83C\uDF89 Nouveau record ! $FRANC sauvegarde',
+    walletFranc:'\u2705 <b>$FRANC détecté !</b>', walletNo:'\u26A0\uFE0F Wallet connecté \u2014 aucun $FRANC',
+    walletNone:'\uD83D\uDC5B Wallet non connecté',
+    wConnected:'\u2705 Connecté', wNoFranc:'\u26A0\uFE0F Connecté \u2014 aucun $FRANC', wNotConnected:'Non connecté',
+    newScore:'\uD83C\uDF89 Score enregistré',
     legend:'<span class="dot black"></span><b>Vert</b> = bonne couleur, bonne place &nbsp;&middot;&nbsp; <span class="dot white"></span><b>Orange</b> = bonne couleur, mauvaise place',
     rules:'codes de <b>%C</b> couleurs &middot; <b>%T</b> essais'
   },
@@ -484,7 +484,7 @@ const I18N = {
     walletFranc:'\u2705 <b>$FRANC detected!</b>', walletNo:'\u26A0\uFE0F Wallet connected \u2014 no $FRANC',
     walletNone:'\uD83D\uDC5B Wallet not connected',
     wConnected:'\u2705 Connected', wNoFranc:'\u26A0\uFE0F Connected \u2014 no $FRANC', wNotConnected:'Not connected',
-    newScore:'\uD83C\uDF89 New record! $FRANC saved',
+    newScore:'\uD83C\uDF89 Score saved',
     legend:'<span class="dot black"></span><b>Green</b> = right color, right spot &nbsp;&middot;&nbsp; <span class="dot white"></span><b>Orange</b> = right color, wrong spot',
     rules:'<b>%C</b>-color codes &middot; <b>%T</b> tries'
   }
@@ -681,9 +681,14 @@ function newCompetition(){ clearCompSave(); G=freshGame('comp',0); startGame(); 
 function resumeCompetition(){
   const saved=loadCompSave();
   if(!saved){newCompetition();return;}
-  G=saved; G.startTime=Date.now()-(G.elapsed||0); startGame();
+  G=saved; G.startTime=Date.now()-(G.elapsed||0);
+  const last=G.guesses[G.guesses.length-1];
+  startGame();
+  // round already finished before the app was closed: reward / life already settled
+  if(G.phase==='won' || (last && last.black===G.slots)){ G.phase='won'; showCompWin(); }
+  else if(G.phase==='lost' || G.guesses.length>=G.maxTries){ G.phase='lost'; showCompRetry(); }
 }
-function loadCompSave(){ try{const s=localStorage.getItem('flcmm_compSave'); return s?JSON.parse(s):null;}catch(e){return null;} }
+function loadCompSave(){ try{const s=JSON.parse(localStorage.getItem('flcmm_compSave')||'null'); return s&&s.lives>0?s:null;}catch(e){return null;} }
 function saveComp(){ if(!G||G.mode!=='comp')return; localStorage.setItem('flcmm_compSave',JSON.stringify(G)); }
 function clearCompSave(){localStorage.removeItem('flcmm_compSave');}
 function persist(){ if(G&&G.mode==='comp'){ G.elapsed=Date.now()-G.startTime; saveComp(); } }
@@ -782,7 +787,7 @@ function renderBoard(){
     rows.appendChild(makeRow(g.pegs, gi+1, false, g, gi===animIdx));
   });
   // active row
-  if(G.guesses.length<G.maxTries){
+  if(G.guesses.length<G.maxTries && !G.phase){
     rows.appendChild(makeRow(G.current, G.guesses.length+1, true, null, false));
   }
   G.justScored = null; // consume: animation plays once, not on subsequent re-renders
@@ -823,7 +828,7 @@ function makeRow(pegs, num, active, fb, animate){
 }
 
 function placeColor(color){
-  if(!G) return;
+  if(!G||G.phase) return;
   G.current[G.selIndex]=color;
   // auto-advance to the next still-empty slot so successive taps fill left to right;
   // if the row is full, keep the current selection so the player can keep correcting it
@@ -833,7 +838,7 @@ function placeColor(color){
   }
   renderBoard();
 }
-function eraseSel(){ if(!G)return; G.current[G.selIndex]=null; renderBoard(); }
+function eraseSel(){ if(!G||G.phase)return; G.current[G.selIndex]=null; renderBoard(); }
 
 /* scoring of a guess: black = right color+pos, white = right color wrong pos */
 function scoreGuess(guess, secret){
@@ -849,7 +854,7 @@ function scoreGuess(guess, secret){
 }
 
 function submitGuess(){
-  if(!G) return;
+  if(!G||G.phase) return;
   if(G.current.some(p=>p==null)){ toast(t('fillRow')); return; }
   const fb=scoreGuess(G.current, G.secret);
   G.guesses.push({pegs:G.current.slice(), black:fb.black, white:fb.white});
@@ -865,7 +870,7 @@ function submitGuess(){
    HINT (competition only) — reveals one secret peg in next guess
    ===================================================================== */
 function buyHint(){
-  if(!G||G.mode!=='comp')return;
+  if(!G||G.mode!=='comp'||G.phase)return;
   if(G.hintsUsed>=MAX_HINTS){ toast(t('maxHints')); return; }
   if(getFranc()<HINT_COST){ toast(t('noFranc')); return; }
   // find a slot not yet revealed
@@ -896,21 +901,42 @@ function tick(){
 function secretPegsHTML(){
   return G.secret.map(c=>`<span class="peg" style="background:${COLORS[c]}"></span>`).join('');
 }
+/* 'won' | 'lost' once a round is over: the reward or the life is settled and saved
+   right away, so closing and resuming only shows the choice again. */
+function showCompWin(){
+  stopTimer();
+  const hasNext=G.levelIndex < LEVELS.length-1;
+  setMiniCoq(IMG.coq_coeur, 30000);
+  showModal({
+    img:IMG.coq_coeur, cls:'win', title:t('bravo'),
+    score:`+${GRID_REWARD} $FRANC`,
+    text: hasNext ? t('nextLvl') : t('allDone'),
+    btn1: hasNext ? t('nextLevel') : t('backMenu'),
+    btn2: t('toMenu'),
+    action1: hasNext ? ()=>{ G=advanceComp(G); closeModal(); startGame(); persist(); } : ()=>finishCompetition(),
+    action2: ()=>finishCompetition()
+  });
+}
+function showCompRetry(){
+  stopTimer();
+  setMiniCoq(IMG.coq_triste, 30000);
+  showModal({
+    img:IMG.coq_triste, cls:'lose', title:t('loseTitle'),
+    secret:true, text:t('loseTextU'),
+    btn1:t('replay'), btn2:t('toMenu'),
+    action1:()=>{ const lvl=G.levelIndex, lives=G.lives, fe=G.francEarned;
+      G=freshGame('comp',lvl); G.lives=lives; G.francEarned=fe; closeModal(); startGame(); persist(); },
+    action2:()=>finishCompetition()
+  });
+}
 function onWin(){
+  if(G.phase) return;
+  G.phase='won';
   stopTimer(); G.elapsed=Date.now()-G.startTime;
   if(G.mode==='comp'){
     addFranc(GRID_REWARD); G.francEarned=(G.francEarned||0)+GRID_REWARD;
-    const hasNext=G.levelIndex < LEVELS.length-1;
-    setMiniCoq(IMG.coq_coeur, 30000); persist();
-    showModal({
-      img:IMG.coq_coeur, cls:'win', title:t('bravo'),
-      score:`+${GRID_REWARD} $FRANC`,
-      text: hasNext ? t('nextLvl') : t('allDone'),
-      btn1: hasNext ? t('nextLevel') : t('backMenu'),
-      btn2: t('toMenu'),
-      action1: hasNext ? ()=>{ G=advanceComp(G); closeModal(); startGame(); } : ()=>finishCompetition(),
-      action2: ()=>finishCompetition()
-    });
+    persist(); renderHUD();
+    showCompWin();
   } else {
     setMiniCoq(IMG.coq_coeur, 30000);
     showModal({
@@ -928,20 +954,15 @@ function advanceComp(prev){
 }
 
 function onLose(){
+  if(G.phase) return;
+  G.phase='lost';
   stopTimer();
   if(G.mode==='comp'){
     G.lives--; flashLifeLost();
     if(G.lives>0){
       // retry same level with a new secret
-      persist();
-      showModal({
-        img:IMG.coq_triste, cls:'lose', title:t('loseTitle'),
-        secret:true, text:t('loseTextU'),
-        btn1:t('replay'), btn2:t('toMenu'),
-        action1:()=>{ const lvl=G.levelIndex, lives=G.lives, fe=G.francEarned;
-          G=freshGame('comp',lvl); G.lives=lives; G.francEarned=fe; closeModal(); startGame(); },
-        action2:()=>finishCompetition()
-      });
+      persist(); renderHUD();
+      showCompRetry();
     } else {
       onGameOver();
     }
@@ -974,7 +995,7 @@ function onGameOver(){
 
 function finishCompetition(){
   const francRun=(G.francEarned||0);
-  const levelsCleared=G.levelIndex + 1;
+  const levelsCleared=Math.max(1, G.levelIndex + (G.phase==='won'?1:0));
   saveScore(francRun, levelsCleared); clearCompSave();
   closeModal();
   toast(`${t('newScore')} \u00B7 ${francRun.toLocaleString()} $FRANC`);
