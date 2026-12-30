@@ -13,25 +13,24 @@ Devine la combinaison secrète de couleurs choisie par Francis. À chaque propos
 
 | Indice | Signification |
 |--------|---------------|
-| ⚪ **Blanc** | Bonne couleur, **bonne** place |
-| 🟣 **Violet** | Bonne couleur, **mauvaise** place |
+| 🟢 **Lampe verte** | Bonne couleur, **bonne** place |
+| 🟠 **Lampe orange** | Bonne couleur, **mauvaise** place |
 
 Casse le code avant d'épuiser tes essais !
 
 ### Deux modes
 
-- **🎯 Jeu Libre** — Choisis ta difficulté et joue sans pression. Les 2 premiers niveaux sont ouverts à tous ; les 3 niveaux supérieurs sont **réservés aux holders $FRANC**.
+- **🎯 Jeu Libre** — Choisis ta difficulté et joue sans pression. Les 2 premiers niveaux sont ouverts à tous ; les 2 niveaux supérieurs sont **réservés aux holders $FRANC**.
 - **🏆 Compétition** — **Réservé aux holders $FRANC**. Enchaîne les niveaux avec 3 vies, gagne des **$FRANC virtuels** et grimpe dans le TOP 3.
 
 ### Difficultés
 
 | Niveau | Cases | Couleurs | Essais | Doublons | Accès |
 |--------|:-----:|:--------:|:------:|:--------:|-------|
-| ⭐ Très Facile | 4 | 6 | 12 | non | Tous |
-| ⭐⭐ Facile | 4 | 6 | 10 | oui | Tous |
-| ⭐⭐⭐ Moyen | 5 | 7 | 10 | oui | 🔒 Holders |
-| ⭐⭐⭐⭐ Dur | 5 | 8 | 9 | oui | 🔒 Holders |
-| ⭐⭐⭐⭐⭐ Très Dur | 6 | 8 | 9 | oui | 🔒 Holders |
+| ⭐ Facile | 4 | 6 | 12 | non | Tous |
+| ⭐⭐ Normal | 4 | 6 | 10 | oui | Tous |
+| ⭐⭐⭐ Difficile | 4 | 8 | 10 | oui | 🔒 Holders |
+| ⭐⭐⭐⭐ Expert | 5 | 8 | 10 | oui | 🔒 Holders |
 
 ### Système de points $FRANC (mode Compétition)
 
@@ -41,6 +40,21 @@ Casse le code avant d'épuiser tes essais !
 - Le **TOP 3** est classé selon les $FRANC gagnés sur une partie
 
 > 💡 Les $FRANC du jeu sont **virtuels** (score interne) et n'ont aucune valeur monétaire.
+
+---
+
+## 🛠️ Structure
+
+Site statique, sans étape de build. Tout le décor, le plateau et Francis sont modelés par le code (three.js, WebGL) ; un plateau 2D prend le relais si WebGL est absent.
+
+| Fichier | Rôle |
+|---------|------|
+| `js/game.js` | Règles, textes FR/EN, wallet, compétition |
+| `js/stage.js` | Mise en scène : relie le jeu à la 3D, bulles, cadrage, plateau 2D de secours |
+| `js/francis.js` | Francis : modèle, humeurs, regard, gestes |
+| `js/scene.js` | Décor, plateau, œufs, caméra |
+| `js/gfx.js`, `js/core.js` | Rendu, particules, matériaux, outils |
+| `lib/`, `fonts/` | three.js et polices, avec leurs licences |
 
 ---
 
