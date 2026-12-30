@@ -6,9 +6,13 @@
 'use strict';
 const Bubble = {
   t: 0, w: 0, h: 0,
-  show(txt, d = 2.2) { const e = this.e || (this.e = el('bubble')); e.textContent = txt.replace(/ ([?!:…])/g, '\u00a0$1'); e.className = ''; void e.offsetWidth; e.className = 'show'; this.w = e.offsetWidth; this.h = e.offsetHeight; this.t = d; this.zz = false; this.move(); },
+  show(txt, d = 2.2) { const e = this.e || (this.e = el('bubble')); e.textContent = txt.replace(/ ([?!:…])/g, '\u00a0$1'); e.className = ''; if (Stage.gl) { const h = Francis.home, a = toScreen(h[0], h[1] + 4, h[2])[0], u = toScreen(h[0] + 1, h[1] + 4, h[2])[0] - a; e.style.maxWidth = clamp(Gfx.w - 14 - a - u * 1.3, 92, 158) + 'px'; this.left = false; const f = document.querySelector('.franc').getBoundingClientRect(), l = document.querySelector('.lives').getBoundingClientRect(); this.chips = document.body.dataset.screen !== 'menu' && f.width ? [l.right, f.left, f.bottom] : null; } void e.offsetWidth; e.className = 'show'; this.w = e.offsetWidth; this.h = e.offsetHeight; this.t = d; this.zz = false; this.move(); },
   hide() { if (this.e && this.t > 0) { this.t = 0; this.e.className = 'bye'; } },
-  move() { if (!Stage.gl) { this.e.style.translate = `${innerWidth / 2 + 48}px 92px`; return; } const p = Francis.spot('head'), s = toScreen(p.x + 1.15, p.y - .1, p.z); this.e.style.translate = `${clamp(s[0] + 8, 8, Gfx.w - this.w - 8)}px ${clamp(s[1] - this.h * .7, 8, Gfx.h - this.h)}px`; },
+  move() { if (!Stage.gl) { this.e.style.translate = `${innerWidth / 2 + 48}px 92px`; return; } const p = Francis.spot('head'), R = toScreen(p.x + 1.15, p.y - .1, p.z), a = R[0] + 8, b = toScreen(p.x - 1.15, p.y - .1, p.z)[0] - 8 - this.w, W = Gfx.w - this.w - 5, u = (a - b - this.w) / 6;
+    /* à droite de Francis ; à gauche s'il se penche tant que la bulle mordrait sur son visage */
+    if (!this.left && a - W > u && 5 - b < a - W) this.left = true; else if (this.left && 5 - b > u && a - W < 5 - b) this.left = false;
+    this.e.dataset.side = this.left ? 'l' : 'r'; const x = clamp(this.left ? b : a, 5, W), C = this.chips, top = C && (x < C[0] + 4 || x + this.w > C[1] - 4) ? C[2] + 6 : 8, y = R[1] - this.h * .7;
+    this.e.dataset.low = y < top - this.h * .3 ? 1 : 0; this.e.style.translate = `${x}px ${clamp(y, top, Gfx.h - this.h)}px`; },
   update(dt) { if (this.t <= 0) return; this.t -= dt; if (this.t <= 0) { this.e.className = 'bye'; return; } this.move(); }
 };
 
